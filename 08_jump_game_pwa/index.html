@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081421">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>08 Jump Game · Techcamp Paraguay</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">J</div>
+    <div>
+      <h1>Jump Game</h1>
+      <p>Techcamp Paraguay · Level verändern · Code verstehen</p>
+    </div>
+  </div>
+  <button id="installBtn" hidden>App installieren</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="badge">08 · MINI GAME</span>
+      <h2>Ändere ein Level – und sieh sofort, was im Spiel passiert.</h2>
+      <p>Springe über das Hindernis. Danach veränderst du den Wert <code>LEVEL</code> und beobachtest, wie das Spiel schwieriger wird.</p>
+    </div>
+  </section>
+
+  <section class="game-card">
+    <div class="game-head">
+      <div>
+        <span class="eyebrow">SPIEL</span>
+        <h3 class="game-title">Jump! <span id="teamNames" class="team-names"></span></h3>
+      </div>
+      <div class="scorebox">
+        <span>Punkte</span>
+        <strong id="score">0</strong>
+      </div>
+    </div>
+
+    <canvas id="game" width="900" height="300" aria-label="Jump Game"></canvas>
+
+    <div class="game-controls">
+      <button id="jumpBtn" class="primary">SPRINGEN</button>
+      <button id="restartBtn">Neu starten</button>
+      <span class="keyhint">Leertaste · ↑ · Klick</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <span class="eyebrow">LEVEL LABOR</span>
+        <h3>Verändere den Level</h3>
+      </div>
+      <div class="level-value">LEVEL = <strong id="levelOut">1</strong></div>
+    </div>
+
+    <label for="level">Level 1 bis 5</label>
+    <input id="level" type="range" min="1" max="5" value="1" step="1">
+    <div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+
+    <div class="effects">
+      <div><span>Geschwindigkeit</span><strong id="speedOut">4.0</strong></div>
+      <div><span>Hindernis-Abstand</span><strong id="gapOut">groß</strong></div>
+      <div><span>Schwierigkeit</span><strong id="difficultyOut">leicht</strong></div>
+    </div>
+
+    <button id="applyBtn" class="primary widebtn">Level anwenden</button>
+  </section>
+
+  <section class="panel explanation">
+    <span class="eyebrow">WIE FUNKTIONIERT DAS?</span>
+    <h3>Eine Zahl verändert mehrere Werte im Programm</h3>
+
+    <p>Im Sourcecode gibt es eine Variable:</p>
+    <pre><code>let LEVEL = <span id="codeLevel">1</span>;</code></pre>
+
+    <p>Das Programm benutzt diese Zahl, um daraus die Spielgeschwindigkeit zu berechnen:</p>
+    <pre><code>const obstacleSpeed = 3 + LEVEL;</code></pre>
+
+    <p>Bei <code>LEVEL = 1</code> bewegt sich das Hindernis langsam. Bei <code>LEVEL = 5</code> deutlich schneller.</p>
+
+    <div class="formula">
+      <div>
+        <small>LEVEL 1</small>
+        <strong>3 + 1 = 4</strong>
+      </div>
+      <div class="arrow">→</div>
+      <div>
+        <small>LEVEL 5</small>
+        <strong>3 + 5 = 8</strong>
+      </div>
+    </div>
+
+    <details>
+      <summary>Wo steht das im echten Sourcecode?</summary>
+      <p>In <code>game.js</code> findest du oben:</p>
+      <pre><code>let LEVEL = 1;
+
+function getSettings() {
+  return {
+    speed: 3 + LEVEL,
+    minGap: 260 - LEVEL * 25
+  };
+}</code></pre>
+      <p>Damit verändert ein einziger Level-Wert gleichzeitig Geschwindigkeit und Abstand der Hindernisse.</p>
+    </details>
+  </section>
+
+  <section class="panel challenge">
+    <span class="eyebrow">CHALLENGE</span>
+    <h3>Mach dein eigenes Level</h3>
+    <ol>
+      <li>Spiele zuerst Level 1.</li>
+      <li>Stelle Level 3 ein und teste erneut.</li>
+      <li>Stelle Level 5 ein.</li>
+      <li>Öffne danach <code>game.js</code> und suche nach <code>LEVEL</code>.</li>
+      <li>Ändere zum Beispiel <code>speed: 3 + LEVEL</code> auf <code>speed: 2 + LEVEL * 1.5</code>.</li>
+    </ol>
+    <p class="hint">Damit sieht man sofort: <strong>Sourcecode ändern → Verhalten ändert sich.</strong></p>
+    <a class="download-btn" href="game.js" download="game.js">⬇ game.js herunterladen</a>
+
+    <a class="download-btn" href="/techcamp/08_jump_game_pwa.zip" download="08_jump_game_pwa.zip">
+      ⬇ komplette 08_jump_game_pwa.zip herunterladen
+    </a>
+
+  </section>
+
+  <section class="panel workshop">
+    <span class="eyebrow">TEAM-WORKSHOP · GIT + KI</span>
+    <h3>Baut gemeinsam vier neue Hindernisse</h3>
+    <p>Wählt eure Gruppe. Danach zeigt euch die PWA immer die richtige Datei und die passenden Befehle. Führt die Befehle selbst im Terminal aus.</p>
+
+    <div class="team-picker" role="group" aria-label="Gruppe auswählen">
+      <button class="team-btn active" data-team="1">Gruppe 1</button>
+      <button class="team-btn" data-team="2">Gruppe 2</button>
+      <button class="team-btn" data-team="3">Gruppe 3</button>
+      <button class="team-btn" data-team="4">Gruppe 4</button>
+    </div>
+
+    <div class="step">
+      <span class="step-number">1</span>
+      <div>
+        <h4>Projekt mit Git herunterladen</h4>
+        <p>Öffnet ein Terminal, wechselt in euren gewünschten Arbeitsordner und fügt diesen Befehl ein:</p>
+        <div class="command-row"><code id="cloneCommand">git clone https://github.com/martinkree2016-ai/techcamp_paraguay.git</code><button class="copy-btn" data-copy="cloneCommand">Kopieren</button></div>
+        <p class="small-note">Damit bekommt jede Gruppe eine vollständige lokale Arbeitskopie mit Git-Verbindung.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">2</span>
+      <div>
+        <h4>In das Jump Game wechseln und lokal starten</h4>
+        <div class="command-row"><code id="cdCommand">cd techcamp_paraguay/08_jump_game_pwa</code><button class="copy-btn" data-copy="cdCommand">Kopieren</button></div>
+        <div class="command-row"><code id="serverCommand">python3 -m http.server 8000</code><button class="copy-btn" data-copy="serverCommand">Kopieren</button></div>
+        <p>Öffnet danach <a href="http://localhost:8000" target="_blank" rel="noopener">http://localhost:8000</a>. Das Terminal mit Python bleibt geöffnet.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">3</span>
+      <div>
+        <h4>Lasst euch von einer KI einen Shape entwerfen</h4>
+        <p>Öffnet eine beliebige KI und gebt den vorbereiteten Prompt ein. Er enthält automatisch eure richtige Team-Datei.</p>
+        <pre class="prompt-box"><code id="aiPrompt"></code></pre>
+        <button class="copy-btn prominent" data-copy="aiPrompt">KI-Prompt kopieren</button>
+        <p class="warning"><strong>Wichtig:</strong> Übernehmt nur den Inhalt der Funktion <code>drawObstacle</code>. Keine HTML-Datei und kein vollständiges Spiel einfügen.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">4</span>
+      <div>
+        <h4>Eure Datei bearbeiten und testen</h4>
+        <p>Öffnet in VS Code ausschließlich <code id="teamFile">teams/team1.js</code>. Ersetzt den Code zwischen <code>KI-BEREICH START</code> und <code>KI-BEREICH ENDE</code>. Speichern und die Spielseite neu laden.</p>
+      </div>
+    </div>
+
+    <div class="step optional-step">
+      <span class="step-number">+</span>
+      <div>
+        <h4>Zusatzaufgabe: Teamtext hinter „Jump!“</h4>
+        <p>Ändert in derselben Datei nur den Text zwischen den Anführungszeichen. Maximal 10 Zeichen:</p>
+        <pre><code id="nameExample">name: "Team 1"</code></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">5</span>
+      <div>
+        <h4>Mit Git abgeben</h4>
+        <p>Beendet den Python-Server mit <kbd>Ctrl</kbd> + <kbd>C</kbd> oder öffnet ein zweites Terminal. Führt die Befehle nacheinander aus:</p>
+        <div id="gitCommands" class="git-commands"></div>
+        <p class="small-note">Falls eine andere Gruppe schneller war, holt <code>git pull --rebase</code> deren Änderung und setzt euren eigenen Commit anschließend oben darauf.</p>
+      </div>
+    </div>
+
+    <div class="step projector-step">
+      <span class="step-number">★</span>
+      <div>
+        <h4>Beamer-Rechner aktualisieren</h4>
+        <p>Nach der Erfolgsmeldung einer Gruppe:</p>
+        <div class="command-row"><code id="projectorCommand">git pull</code><button class="copy-btn" data-copy="projectorCommand">Kopieren</button></div>
+        <p>Danach die Spielseite neu laden. Der neue Text erscheint oben und das neue Hindernis kommt im Spiel an die Reihe.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Techcamp Paraguay · 08 Jump Game · Offline-PWA</footer>
+<script src="workshop-config.js"></script>
+<script src="teams/team1.js"></script>
+<script src="teams/team2.js"></script>
+<script src="teams/team3.js"></script>
+<script src="teams/team4.js"></script>
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
