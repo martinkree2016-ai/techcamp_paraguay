@@ -1,6 +1,6 @@
 window.JUMP_TEAMS = window.JUMP_TEAMS || [];
 window.JUMP_TEAMS[2] = {
-  name: "Team 3", // Maximal 10 Zeichen
+  name: "Entchen", // Maximal 10 Zeichen
   drawObstacle(ctx, x, y, w, h) {
     // ===== KI-BEREICH START =====
     ctx.fillStyle = "#a855f7";
