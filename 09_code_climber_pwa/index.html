@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11152b">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>09 Code Climber · Techcamp Paraguay</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">↟</div><div><h1>Code Climber</h1><p>Techcamp Paraguay · Koordinaten · Arrays · Objekte</p></div></div>
+  <button id="installBtn" hidden>App installieren</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div><span class="badge">09 · PLATFORM GAME</span><h2>Baue einen Weg nach oben.</h2><p>Die Figur springt automatisch. Steuere nach links und rechts, lande auf den Plattformen und erreiche das Ziel. Danach baut jede Gruppe ihr eigenes Level aus Daten.</p></div>
+  </section>
+
+  <section class="game-card" id="spiel">
+    <div class="game-head">
+      <div><span class="eyebrow">SPIEL</span><h3>Code Climber · <span id="levelName">Level 1</span></h3></div>
+      <div class="scorebox"><span>Landungen</span><strong id="score">0</strong></div>
+    </div>
+    <canvas id="game" width="900" height="520" aria-label="Code-Climber-Spiel"></canvas>
+    <div class="game-controls">
+      <button id="leftBtn" class="primary">← LINKS</button>
+      <button id="rightBtn" class="primary">RECHTS →</button>
+      <button id="restartBtn">Neu starten</button>
+      <span class="keyhint">Tastatur: ← und → · Springen automatisch</span>
+    </div>
+    <div id="gameLevels" class="level-picker" aria-label="Level auswählen"></div>
+  </section>
+
+  <section class="panel lesson">
+    <span class="eyebrow">LERNLABOR</span><h3>Eine Plattform ist nur ein Objekt mit vier Werten</h3>
+    <pre><code>{ x: 240, y: 330, width: 150, color: "#f59e0b" }</code></pre>
+    <div class="effects">
+      <div><span><code>x</code></span><strong>Position von links</strong></div>
+      <div><span><code>y</code></span><strong>Höhe von oben</strong></div>
+      <div><span><code>width</code></span><strong>Breite</strong></div>
+    </div>
+    <p class="hint"><strong>Achtung:</strong> Auf dem Bildschirm bedeutet ein kleinerer <code>y</code>-Wert: Die Plattform liegt höher.</p>
+    <details><summary>Warum stehen alle Plattformen in eckigen Klammern?</summary><p>Die eckigen Klammern bilden ein <strong>Array</strong>, also eine Liste. Das Spiel läuft mit einer Schleife durch diese Liste und zeichnet jedes Objekt als Plattform.</p><pre><code>platforms.forEach(platform => drawPlatform(platform));</code></pre></details>
+  </section>
+
+  <section class="panel workshop">
+    <span class="eyebrow">TEAM-WORKSHOP · GIT + KI</span><h3>Vier Gruppen bauen vier Level</h3>
+    <p>Wählt eure Gruppe. Danach zeigt die PWA eure Level-Datei, einen KI-Prompt und jeden benötigten Terminalbefehl einzeln zum Kopieren.</p>
+    <a class="download-btn game-link" href="#spiel">🎮 Spiel oben testen</a>
+    <div class="team-picker" role="group" aria-label="Gruppe auswählen">
+      <button class="team-btn active" data-team="1">Gruppe 1</button><button class="team-btn" data-team="2">Gruppe 2</button><button class="team-btn" data-team="3">Gruppe 3</button><button class="team-btn" data-team="4">Gruppe 4</button>
+    </div>
+
+    <div class="step"><span class="step-number">1</span><div><h4>Projekt vom richtigen Git-Branch klonen</h4><p>Terminal öffnen und den Befehl einfügen:</p><div class="command-row"><code id="cloneCommand"></code><button class="copy-btn" data-copy="cloneCommand">Kopieren</button></div></div></div>
+
+    <div class="step"><span class="step-number">2</span><div><h4>In Code Climber wechseln und starten</h4><div class="command-row"><code id="cdCommand"></code><button class="copy-btn" data-copy="cdCommand">Kopieren</button></div><div class="command-row"><code id="serverCommand">python3 -m http.server 8000</code><button class="copy-btn" data-copy="serverCommand">Kopieren</button></div><p>Unter Windows gegebenenfalls <code>python</code> statt <code>python3</code>. Danach <a href="http://localhost:8000" target="_blank" rel="noopener">http://localhost:8000</a> öffnen.</p></div></div>
+
+    <div class="step"><span class="step-number">3</span><div><h4>KI als Level-Partner verwenden</h4><p>Der Prompt verlangt nur die Plattform-Liste für eure Datei:</p><pre class="prompt-box"><code id="aiPrompt"></code></pre><button class="copy-btn prominent" data-copy="aiPrompt">KI-Prompt kopieren</button><p class="warning"><strong>Wichtig:</strong> Nur den Inhalt zwischen <code>KI-BEREICH START</code> und <code>KI-BEREICH ENDE</code> ersetzen.</p></div></div>
+
+    <div class="step"><span class="step-number">4</span><div><h4>Level bearbeiten und testen</h4><p>Öffnet nur <code id="teamFile">levels/level1.js</code>. Ändert zuerst eine Zahl und ladet das Spiel neu. Danach dürft ihr die ganze Plattform-Liste ersetzen.</p><p>Ändert zusätzlich den Namen, maximal 14 Zeichen:</p><pre><code id="nameExample">name: "Waldweg"</code></pre></div></div>
+
+    <div class="step"><span class="step-number">5</span><div><h4>Änderung als Git-Commit speichern</h4><p>Python mit <kbd>Ctrl</kbd> + <kbd>C</kbd> beenden. Die Befehle bringen euch zurück in den Git-Hauptordner, setzen die Gruppenidentität und speichern genau eure Datei:</p><div id="commitCommands" class="git-commands"></div><p class="small-note">Bei <code>git log -1</code> muss „Level von Gruppe …“ stehen. Erst dann den Patch erzeugen.</p></div></div>
+
+    <div class="handoff-card">
+      <h4>Wie wird das Level abgegeben?</h4>
+      <div class="handoff-picker"><button class="handoff-btn active" data-handoff="direct">Martins Notebook: direkt pushen</button><button class="handoff-btn" data-handoff="chat">Anderes Notebook: Techcamp-Chat</button></div>
+      <div id="directHandoff" class="handoff-panel"><div id="pushCommands" class="git-commands"></div></div>
+      <div id="chatHandoff" class="handoff-panel" hidden><p>Den letzten Commit in transportsicheren Text verwandeln:</p><div class="command-row"><code id="patchCommand"></code><button class="copy-btn" data-copy="patchCommand">Kopieren</button></div><p>Datei <code id="handoffFile">abgabe-level-1.txt</code> öffnen, alles kopieren und mit Gruppennamen posten.</p><a class="download-btn" href="https://kree.de/techcamp_chat" target="_blank" rel="noopener">Techcamp-Chat öffnen</a></div>
+    </div>
+
+    <div class="instructor-box">
+      <span class="eyebrow">NUR FÜR MARTIN · PATCH EMPFANGEN</span><h4>Chat-Text zurückverwandeln</h4>
+      <label for="patchTeam">Gruppe</label><select id="patchTeam"><option value="1">Gruppe 1</option><option value="2">Gruppe 2</option><option value="3">Gruppe 3</option><option value="4">Gruppe 4</option></select>
+      <label for="patchText">Base64-Text aus dem Chat</label><textarea id="patchText" rows="7" placeholder="Langen Text vollständig einfügen …"></textarea>
+      <div class="receive-actions"><button id="downloadPatchBtn" class="primary">Patch prüfen und herunterladen</button><span id="patchStatus" role="status"></span></div>
+      <div class="command-row"><code id="applyPatchCommand"></code><button class="copy-btn" data-copy="applyPatchCommand">Kopieren</button></div>
+      <p class="small-note">Falls noch ein alter Patch-Versuch aktiv ist: zuerst <code>git am --abort</code>.</p>
+    </div>
+
+    <div class="step projector-step"><span class="step-number">★</span><div><h4>Beamer aktualisieren</h4><div class="command-row"><code id="projectorCommand">git pull</code><button class="copy-btn" data-copy="projectorCommand">Kopieren</button></div><p>Spiel auf einem neuen Port starten oder neu laden. Das neue Level kann oben direkt ausgewählt werden.</p></div></div>
+  </section>
+</main>
+<footer>Techcamp Paraguay · 09 Code Climber · Offline-PWA</footer>
+<script src="workshop-config.js"></script>
+<script src="levels/level1.js"></script><script src="levels/level2.js"></script><script src="levels/level3.js"></script><script src="levels/level4.js"></script>
+<script src="game.js"></script><script src="app.js"></script>
+</body>
+</html>
